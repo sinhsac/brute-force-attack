@@ -16,7 +16,7 @@ import javax.sql.DataSource;
 @Configuration
 public class DbConfig {
 
-    @Value("jdbc:mysql://${jdbc.dbhost}/${jdbc.dbname}?useSSL=false&useUnicode=true&characterEncoding=utf-8")
+    @Value("${jdbc.url:jdbc:mysql://${jdbc.dbhost}/${jdbc.dbname}?useSSL=false&useUnicode=true&characterEncoding=utf-8}")
     String jdbUrl;
     @Value("${jdbc.username}")
     String username;

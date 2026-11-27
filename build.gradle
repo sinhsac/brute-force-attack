@@ -1,19 +1,15 @@
 plugins {
-	id 'org.springframework.boot' version '2.1.9.RELEASE'
-	id 'io.spring.dependency-management' version '1.0.8.RELEASE'
-	id 'org.asciidoctor.convert' version '1.5.8'
-	id 'net.researchgate.release' version '2.6.0'
+	id 'org.springframework.boot' version '3.4.13'
+	id 'io.spring.dependency-management' version '1.1.7'
 	id 'java'
 }
 
 group = 'com.kuku'
 version = '0.0.1-SNAPSHOT'
-sourceCompatibility = '8'
 
-configurations {
-	developmentOnly
-	runtimeClasspath {
-		extendsFrom developmentOnly
+java {
+	toolchain {
+		languageVersion = JavaLanguageVersion.of(17)
 	}
 }
 
@@ -21,44 +17,20 @@ repositories {
 	mavenCentral()
 }
 
-ext {
-	set('snippetsDir', file("build/generated-snippets"))
-}
-
 dependencies {
 	implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
 	implementation 'org.springframework.boot:spring-boot-starter-web'
-	compile 'org.apache.commons:commons-text:1.8'
-	compile group: 'commons-io', name: 'commons-io', version: '2.6'
-	compile group: 'mysql', name: 'mysql-connector-java', version: '8.0.18'
+	implementation 'org.apache.commons:commons-lang3:3.20.0'
+	implementation 'org.apache.commons:commons-text:1.15.0'
+	implementation 'commons-io:commons-io:2.22.0'
 
 	developmentOnly 'org.springframework.boot:spring-boot-devtools'
+	runtimeOnly 'com.mysql:mysql-connector-j'
 	runtimeOnly 'org.hsqldb:hsqldb'
 	testImplementation 'org.springframework.boot:spring-boot-starter-test'
-	testImplementation 'org.springframework.restdocs:spring-restdocs-mockmvc'
+	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 }
 
-test {
-	outputs.dir snippetsDir
+tasks.named('test') {
+	useJUnitPlatform()
 }
-
-asciidoctor {
-	inputs.dir snippetsDir
-	dependsOn test
-}
-
-release {
-	revertOnFail = true
-	preCommitText = ''
-	tagTemplate = 'Kuku-${version}'
-	preTagCommitMessage = '[KUKU] - pre tag commit: '
-	tagCommitMessage = '[KUKU] - creating tag: '
-	newVersionCommitMessage = '[KUKU] - new version commit: '
-	versionPropertyFile = 'gradle.properties'
-	git {
-		requireBranch = 'master'
-		pushToRemote = 'origin'
-	}
-}
-
-afterReleaseBuild.dependsOn uploadArchives

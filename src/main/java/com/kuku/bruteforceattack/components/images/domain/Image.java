@@ -1,10 +1,9 @@
 package com.kuku.bruteforceattack.components.images.domain;
 
 import com.kuku.bruteforceattack.components.host.domain.HostInfo;
-import org.apache.catalina.Host;
 import org.apache.commons.lang3.StringUtils;
 
-import javax.persistence.*;
+import jakarta.persistence.*;
 import java.io.Serializable;
 import java.time.LocalDate;
 import java.util.Date;
@@ -97,6 +96,23 @@ public class Image {
         public Key(String domain, String fileName) {
             this.domain = domain;
             this.fileName = fileName;
+        }
+
+        @Override
+        public boolean equals(Object o) {
+            if (this == o) {
+                return true;
+            }
+            if (!(o instanceof Key)) {
+                return false;
+            }
+            Key key = (Key) o;
+            return Objects.equals(domain, key.domain) && Objects.equals(fileName, key.fileName);
+        }
+
+        @Override
+        public int hashCode() {
+            return Objects.hash(domain, fileName);
         }
     }
 }

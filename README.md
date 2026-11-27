@@ -1,12 +1,14 @@
 # Brute Force Attack — Concurrent Image URL Enumerator
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-![Java](https://img.shields.io/badge/Java-8-orange?logo=openjdk&logoColor=white)
-![Spring Boot](https://img.shields.io/badge/Spring%20Boot-2.1.9-6DB33F?logo=springboot&logoColor=white)
-![Gradle](https://img.shields.io/badge/Gradle-5.6.2-02303A?logo=gradle&logoColor=white)
+![Java](https://img.shields.io/badge/Java-17-orange?logo=openjdk&logoColor=white)
+![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.4.13-6DB33F?logo=springboot&logoColor=white)
+![Gradle](https://img.shields.io/badge/Gradle-8.11.1-02303A?logo=gradle&logoColor=white)
 ![MySQL](https://img.shields.io/badge/MySQL-8.0-4479A1?logo=mysql&logoColor=white)
 
 A lightweight Java Spring Boot application for scheduled, multi-threaded HTTP `HEAD` brute-force enumeration of predictable date-indexed image URLs (`YYYY/MM/DD/IMG_XXXX.jpg`), persisting discovered image records in MySQL via Spring Data JPA and HikariCP, and serving paginated results and health metrics over REST APIs.
+
+> **Note:** The original legacy version (Java 8, Spring Boot 2.1.9, Gradle 5.6.2) is archived under release [`v0.1.0-legacy`](https://github.com/sinhsac/brute-force-attack/releases/tag/v0.1.0-legacy).
 
 > **Disclaimer:** This project is provided strictly for educational and security-research purposes (such as demonstrating the risks of sequential, predictable asset URLs). Only probe hosts you own or have explicit authorization to test.
 
@@ -20,11 +22,11 @@ A lightweight Java Spring Boot application for scheduled, multi-threaded HTTP `H
 
 ## Tech Stack
 
-- **Language**: Java 8
-- **Framework**: Spring Boot `2.1.9.RELEASE` (Web, Data JPA, Scheduling, DevTools)
-- **Database & Pool**: MySQL (`mysql-connector-java 8.0.18`), Hibernate JPA, HikariCP (`hsqldb` on runtime classpath)
-- **Utilities**: Apache Commons Text `1.8`, Apache Commons IO `2.6`
-- **Build Tool**: Gradle `5.6.2` (with Gradle Wrapper, Asciidoctor, Spring REST Docs, and ResearchGate Release plugin)
+- **Language**: Java 17
+- **Framework**: Spring Boot `3.4.13` (Web, Data JPA, Scheduling, DevTools)
+- **Database & Pool**: MySQL (`com.mysql:mysql-connector-j`), Hibernate JPA (Jakarta Persistence), HikariCP (`hsqldb` on runtime classpath)
+- **Utilities**: Apache Commons Lang3 `3.20.0`, Apache Commons Text `1.15.0`, Apache Commons IO `2.22.0`
+- **Build & Test**: Gradle `8.11.1` (with Gradle Wrapper), JUnit 5
 
 ## Project Structure
 
@@ -72,7 +74,7 @@ brute-force-attack/
 
 ## Prerequisites
 
-- **JDK 8** (required by `sourceCompatibility = '8'` and Gradle 5.6.2)
+- **JDK 17** (configured via Gradle Java Toolchain)
 - **MySQL** server (accessible at the host/database configured in `application.yml`)
 
 ## Getting Started

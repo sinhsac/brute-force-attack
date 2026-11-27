@@ -43,6 +43,8 @@ logging:
     com:
       kuku: TRACE
   file:
-    max-history: 5
-    max-size: 10MB
-  path: logs
+    path: logs
+  logback:
+    rollingpolicy:
+      max-history: 5
+      max-file-size: 10MB

@@ -1,6 +1,5 @@
 package com.kuku.bruteforceattack.utils;
 
-import com.kuku.bruteforceattack.infra.config.job.ProcessImagesSchedule;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
